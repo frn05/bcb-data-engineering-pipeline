@@ -1,0 +1,23 @@
+
+name: bcb_data_warehouse
+version: "1.0.0"
+config-version: 2
+
+profile: bcb_data_warehouse
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  bcb_data_warehouse:
+    +materialized: table
+
+    silver:
+      +schema: silver
+
+    gold:
+      +schema: gold

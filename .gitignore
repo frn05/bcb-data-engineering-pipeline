@@ -1,0 +1,51 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# dlt
+.dlt/
+
+# Local data and databases
+data/
+*.duckdb
+*.duckdb.wal
+
+# dbt
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+dbt_project/.user.yml
+
+# Dagster
+.dagster_home/
+dagster_home/
+.tmp_dagster_home*/
+
+# Logs and temporary files
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db

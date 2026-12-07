@@ -1,0 +1,65 @@
+
+version: 2
+
+models:
+  - name: mart_indicadores_economicos_mensais
+    description: >
+      Consolidação mensal dos indicadores econômicos
+      IPCA, Selic e dólar, provenientes do Banco Central,
+      incluindo metadados de disponibilidade e cobertura.
+
+    columns:
+      - name: mes
+        description: "Mês de referência dos indicadores."
+        tests:
+          - unique
+          - not_null
+
+      - name: ipca_mensal
+        description: "Variação mensal do IPCA."
+
+      - name: selic_media_mensal
+        description: "Média das observações diárias da Selic no mês."
+
+      - name: dolar_medio_mensal
+        description: "Média das cotações diárias do dólar no mês."
+
+      - name: ipca_disponivel
+        description: "Indica se existe valor de IPCA disponível no mês."
+        tests:
+          - not_null
+
+      - name: ultima_data_ipca
+        description: "Data da última observação do IPCA no mês."
+
+      - name: ultima_data_selic
+        description: "Data da última observação da Selic no mês."
+
+      - name: ultima_data_dolar
+        description: "Data da última observação do dólar no mês."
+
+      - name: qtd_registros_ipca
+        description: "Quantidade de observações do IPCA no mês."
+        tests:
+          - not_null
+
+      - name: qtd_registros_selic
+        description: "Quantidade de observações da Selic no mês."
+        tests:
+          - not_null
+
+      - name: qtd_registros_dolar
+        description: "Quantidade de observações do dólar no mês."
+        tests:
+          - not_null
+
+      - name: status_referencia
+        description: "Classificação da disponibilidade dos indicadores no mês."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - MES_ATUAL
+                  - SEM_IPCA
+                  - DADOS_DISPONIVEIS

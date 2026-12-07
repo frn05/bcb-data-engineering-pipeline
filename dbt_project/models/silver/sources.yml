@@ -1,0 +1,12 @@
+
+version: 2
+
+sources:
+  - name: bcb_bronze
+    database: bcb
+    schema: bronze
+
+    tables:
+      - name: ipca
+      - name: selic
+      - name: dolar

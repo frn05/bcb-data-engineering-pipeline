@@ -1,0 +1,64 @@
+
+version: 2
+
+models:
+  - name: stg_bcb__ipca
+    description: "Dados tratados do IPCA, provenientes do Banco Central."
+    columns:
+      - name: data
+        description: "Data de referência do indicador."
+        tests:
+          - unique
+          - not_null
+
+      - name: valor
+        tests:
+          - not_null
+
+      - name: codigo_serie
+        tests:
+          - not_null
+
+      - name: indicador
+        tests:
+          - not_null
+
+  - name: stg_bcb__selic
+    description: "Dados tratados da meta Selic, provenientes do Banco Central."
+    columns:
+      - name: data
+        tests:
+          - unique
+          - not_null
+
+      - name: valor
+        tests:
+          - not_null
+
+      - name: codigo_serie
+        tests:
+          - not_null
+
+      - name: indicador
+        tests:
+          - not_null
+
+  - name: stg_bcb__dolar
+    description: "Dados tratados da cotação do dólar, provenientes do Banco Central."
+    columns:
+      - name: data
+        tests:
+          - unique
+          - not_null
+
+      - name: valor
+        tests:
+          - not_null
+
+      - name: codigo_serie
+        tests:
+          - not_null
+
+      - name: indicador
+        tests:
+          - not_null
