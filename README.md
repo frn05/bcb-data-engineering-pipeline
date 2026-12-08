@@ -131,6 +131,46 @@ The execution flow is:
 
 The Dagster interface allows the execution and monitoring of the pipeline and its asset dependencies.
 
+### Dagster Asset Lineage
+
+The following image shows the asset dependency graph, representing the flow from the Bronze ingestion layer through the Silver transformations to the Gold analytical model.
+
+![Dagster Asset Lineage](docs/images/dagster_asset_lineage.png)
+
+### Successful Pipeline Execution
+
+A successful Dagster materialization demonstrates the execution of the pipeline assets and their dependencies.
+
+![Dagster Successful Run](docs/images/dagster_successful_run.png)
+
+## Execution Evidence
+
+This section presents screenshots from actual project executions, demonstrating the transformations, data quality checks, and analytical output.
+
+### dbt Build
+
+The `dbt build` command executes the project models and associated data quality tests.
+
+![dbt Build Results](docs/images/dbt_build_results.png)
+
+### Gold Layer Query
+
+The resulting monthly analytical mart can be queried directly in DuckDB.
+
+![Gold Mart Query](docs/images/gold_mart_query.png)
+
+### Python Tests
+
+Pytest is used to execute the automated Python database tests.
+
+![Pytest Results](docs/images/pytest_results.png)
+
+### dbt Documentation
+
+The dbt documentation provides a navigable view of the project's models, sources, and dependencies.
+
+![dbt Documentation](docs/images/dbt_documentation.png)
+
 ## Project Structure
 
 ```text
@@ -145,6 +185,15 @@ bcb-data-engineering-pipeline/
 │   │       └── marts/
 │   ├── tests/
 │   └── dbt_project.yml
+│
+├── docs/
+│   └── images/
+│       ├── dagster_asset_lineage.png
+│       ├── dagster_successful_run.png
+│       ├── dbt_build_results.png
+│       ├── dbt_documentation.png
+│       ├── gold_mart_query.png
+│       └── pytest_results.png
 │
 ├── src/
 │   └── data_pipeline/
@@ -174,7 +223,7 @@ bcb-data-engineering-pipeline/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/bcb-data-engineering-pipeline.git
+git clone https://github.com/frn05/bcb-data-engineering-pipeline.git
 
 cd bcb-data-engineering-pipeline
 ```
